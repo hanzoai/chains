@@ -21,10 +21,10 @@ import (
 	_ "github.com/luxfi/precompile/sr25519"   // 0x0A00 Substrate SR25519 verify
 
 	// ── Post-Quantum (FIPS 203/204/205) ──────────────────
-	_ "github.com/luxfi/precompile/mldsa"    // 0x0200..06 ML-DSA verify (Dilithium)
-	_ "github.com/luxfi/precompile/mlkem"    // 0x0200..07 ML-KEM encap/decap (Kyber)
-	_ "github.com/luxfi/precompile/slhdsa"   // 0x0600..01 SLH-DSA verify (SPHINCS+)
 	_ "github.com/luxfi/precompile/corona" // 0x0200..0B Corona lattice threshold
+	_ "github.com/luxfi/precompile/mldsa"  // 0x0200..06 ML-DSA verify (Dilithium)
+	_ "github.com/luxfi/precompile/mlkem"  // 0x0200..07 ML-KEM encap/decap (Kyber)
+	_ "github.com/luxfi/precompile/slhdsa" // 0x0600..01 SLH-DSA verify (SPHINCS+)
 
 	// ── Hashing ──────────────────────────────────────────
 	_ "github.com/luxfi/precompile/blake3" // 0x0500..04 Blake3 hash
@@ -34,7 +34,7 @@ import (
 	_ "github.com/luxfi/precompile/frost"   // 0x0800..02 FROST EdDSA threshold
 
 	// ── AI ────────────────────────────────────────────────
-	_ "github.com/luxfi/precompile/ai" // 0x0300 AI mining / inference
+	_ "github.com/luxfi/precompile/ai"            // 0x0300 AI mining / inference
 	_ "github.com/luxfi/precompile/inference"     // 0x0300..03 deterministic int8 inference (Tier-1)
 	_ "github.com/luxfi/precompile/modelregistry" // ModelSpec registry
 
@@ -72,7 +72,6 @@ import (
 
 	// ── Registry ─────────────────────────────────────────
 	_ "github.com/luxfi/precompile/registry" // Precompile registry + BLS12-381 curves
-
 	// ── REMOVED (umbrellas — use explicit imports above) ──
 	// _ "github.com/luxfi/precompile/pqcrypto"  — use mldsa + mlkem + slhdsa
 	// _ "github.com/luxfi/precompile/quantum"    — use mldsa + mlkem + slhdsa + corona

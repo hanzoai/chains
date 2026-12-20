@@ -78,21 +78,21 @@ func thinkingVerdictDigest(
 	domain := crypto.Keccak256([]byte("hanzo/thinking-governor/verdict/v1"))
 
 	buf := make([]byte, 0, 32+32+20+32+32+1+2+32+20)
-	buf = append(buf, domain...)                  // VERDICT_DOMAIN (bytes32)
-	var chain [32]byte                            // uint256 big-endian chainId
+	buf = append(buf, domain...) // VERDICT_DOMAIN (bytes32)
+	var chain [32]byte           // uint256 big-endian chainId
 	binary.BigEndian.PutUint64(chain[24:], chainID)
 	buf = append(buf, chain[:]...)
 	buf = append(buf, verifyingContract.Bytes()...) // address(this) (20 bytes)
-	var task [32]byte                             // uint256 big-endian taskId
+	var task [32]byte                               // uint256 big-endian taskId
 	binary.BigEndian.PutUint64(task[24:], taskID)
 	buf = append(buf, task[:]...)
-	buf = append(buf, spec.Bytes()...)            // modelSpecHash (bytes32)
-	buf = append(buf, vote)                        // vote (uint8)
-	var b2 [2]byte                                 // bucket (uint16 big-endian)
+	buf = append(buf, spec.Bytes()...) // modelSpecHash (bytes32)
+	buf = append(buf, vote)            // vote (uint8)
+	var b2 [2]byte                     // bucket (uint16 big-endian)
 	binary.BigEndian.PutUint16(b2[:], bucket)
 	buf = append(buf, b2[:]...)
-	buf = append(buf, evidence.Bytes()...)        // evidenceHash (bytes32)
-	buf = append(buf, operator.Bytes()...)        // operator (address, 20 bytes)
+	buf = append(buf, evidence.Bytes()...) // evidenceHash (bytes32)
+	buf = append(buf, operator.Bytes()...) // operator (address, 20 bytes)
 	return common.BytesToHash(crypto.Keccak256(buf))
 }
 

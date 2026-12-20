@@ -25,11 +25,11 @@ import (
 	_ "github.com/luxfi/precompile/vrf" // 0x3213 ECVRF verify (RFC 9381)
 
 	// ── Post-Quantum (FIPS 203/204/205) ──────────────────
-	_ "github.com/luxfi/precompile/mldsa"    // 0x0200..06 ML-DSA verify (Dilithium)
-	_ "github.com/luxfi/precompile/mlkem"    // 0x0200..07 ML-KEM encap/decap (Kyber)
-	_ "github.com/luxfi/precompile/slhdsa"   // 0x0600..01 SLH-DSA verify (SPHINCS+)
 	_ "github.com/luxfi/precompile/corona" // 0x0200..0B Corona lattice threshold
-	_ "github.com/luxfi/precompile/xwing"    // 0x2221 X-Wing hybrid KEM (X25519+ML-KEM)
+	_ "github.com/luxfi/precompile/mldsa"  // 0x0200..06 ML-DSA verify (Dilithium)
+	_ "github.com/luxfi/precompile/mlkem"  // 0x0200..07 ML-KEM encap/decap (Kyber)
+	_ "github.com/luxfi/precompile/slhdsa" // 0x0600..01 SLH-DSA verify (SPHINCS+)
+	_ "github.com/luxfi/precompile/xwing"  // 0x2221 X-Wing hybrid KEM (X25519+ML-KEM)
 
 	// ── Hashing / ZK Curves ─────────────────────────────
 	_ "github.com/luxfi/precompile/babyjubjub" // 0x0500..07 Baby Jubjub (BN254 twisted Edwards)
@@ -43,11 +43,11 @@ import (
 	_ "github.com/luxfi/precompile/frost"   // 0x0800..02 FROST EdDSA threshold
 
 	// ── AI ────────────────────────────────────────────────
-	_ "github.com/luxfi/precompile/ai"          // 0x0300 AI mining / inference
+	_ "github.com/luxfi/precompile/ai"            // 0x0300 AI mining / inference
+	_ "github.com/luxfi/precompile/attestation"   // 0x0300..01 TEE attestation (NVTrust/SGX/SEV-SNP/TDX)
+	_ "github.com/luxfi/precompile/compute"       // 0x0300..10 AI compute marketplace
 	_ "github.com/luxfi/precompile/inference"     // 0x0300..03 deterministic int8 inference (Tier-1)
 	_ "github.com/luxfi/precompile/modelregistry" // ModelSpec registry
-	_ "github.com/luxfi/precompile/attestation" // 0x0300..01 TEE attestation (NVTrust/SGX/SEV-SNP/TDX)
-	_ "github.com/luxfi/precompile/compute"     // 0x0300..10 AI compute marketplace
 
 	// ── Bridge ───────────────────────────────────────────
 	_ "github.com/luxfi/precompile/bridge" // 0x0440-0443 Gateway + Router + Verifier + Liquidity

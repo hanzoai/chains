@@ -58,8 +58,8 @@ const (
 	// RequestInference base: read nonce + write job(4 slots) + reward + escrow +
 	// nonce. Per-operator: 2 eligibility reads (meta+stake) + 2 selection writes
 	// (selected flag + sel-list). Charged as base + GasRequestPerOp*N.
-	GasRequestInferenceBase  uint64 = contract.ReadGasCostPerSlot + 7*contract.WriteGasCostPerSlot
-	GasRequestPerOp          uint64 = 2*contract.ReadGasCostPerSlot + 2*contract.WriteGasCostPerSlot
+	GasRequestInferenceBase uint64 = contract.ReadGasCostPerSlot + 7*contract.WriteGasCostPerSlot
+	GasRequestPerOp         uint64 = 2*contract.ReadGasCostPerSlot + 2*contract.WriteGasCostPerSlot
 	// GasSelectScanPerMember prices the eligibility SCAN, which reads the WHOLE
 	// per-ModelSpec operator array (O(total registered), not O(N)) to build the
 	// eligible working set. selectOperators reads up to 4 slots per member

@@ -1,6 +1,7 @@
 // Copyright (C) 2026, Hanzo AI Inc. All rights reserved.
 // RED-2 adversarial tests. Pure Go (no cgo) so they run without the engine:
-//   GOWORK=off CGO_ENABLED=0 go test -run RED2 .
+//
+//	GOWORK=off CGO_ENABLED=0 go test -run RED2 .
 package operator
 
 import (
@@ -190,8 +191,8 @@ func TestRED2_ModelSpecNoCrossFieldCollision(t *testing.T) {
 		t.Fatal("empty/nonempty shift collision")
 	}
 	// Length-prefix-as-content attack: a ModelID whose bytes spell a length prefix.
-	a := mk(string([]byte{0, 0, 0, 1}), "")           // 4 bytes that look like u32be(1)
-	b := mk(string([]byte{0, 0, 0, 0, 1}), "")        // 5 bytes
+	a := mk(string([]byte{0, 0, 0, 1}), "")    // 4 bytes that look like u32be(1)
+	b := mk(string([]byte{0, 0, 0, 0, 1}), "") // 5 bytes
 	if a.ModelSpecHash() == b.ModelSpecHash() {
 		t.Fatal("length-prefix content confusion")
 	}

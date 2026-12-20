@@ -86,19 +86,19 @@ func (m *StateDB) SubBalance(a common.Address, v *uint256.Int, _ tracing.Balance
 	return *prev
 }
 
-func (m *StateDB) SetNonce(common.Address, uint64, tracing.NonceChangeReason)         {}
-func (m *StateDB) GetNonce(common.Address) uint64                                     { return 0 }
-func (m *StateDB) GetBalanceMultiCoin(common.Address, common.Hash) *big.Int           { return big.NewInt(0) }
-func (m *StateDB) AddBalanceMultiCoin(common.Address, common.Hash, *big.Int)          {}
-func (m *StateDB) SubBalanceMultiCoin(common.Address, common.Hash, *big.Int)          {}
-func (m *StateDB) CreateAccount(common.Address)                                       {}
-func (m *StateDB) Exist(common.Address) bool                                          { return false }
-func (m *StateDB) AddLog(*ethtypes.Log)                                               {}
-func (m *StateDB) Logs() []*ethtypes.Log                                              { return nil }
-func (m *StateDB) GetPredicateStorageSlots(common.Address, int) ([]byte, bool)        { return nil, false }
-func (m *StateDB) TxHash() common.Hash                                                { return common.Hash{} }
-func (m *StateDB) Snapshot() int                                                      { return 0 }
-func (m *StateDB) RevertToSnapshot(int)                                               {}
+func (m *StateDB) SetNonce(common.Address, uint64, tracing.NonceChangeReason)  {}
+func (m *StateDB) GetNonce(common.Address) uint64                              { return 0 }
+func (m *StateDB) GetBalanceMultiCoin(common.Address, common.Hash) *big.Int    { return big.NewInt(0) }
+func (m *StateDB) AddBalanceMultiCoin(common.Address, common.Hash, *big.Int)   {}
+func (m *StateDB) SubBalanceMultiCoin(common.Address, common.Hash, *big.Int)   {}
+func (m *StateDB) CreateAccount(common.Address)                                {}
+func (m *StateDB) Exist(common.Address) bool                                   { return false }
+func (m *StateDB) AddLog(*ethtypes.Log)                                        {}
+func (m *StateDB) Logs() []*ethtypes.Log                                       { return nil }
+func (m *StateDB) GetPredicateStorageSlots(common.Address, int) ([]byte, bool) { return nil, false }
+func (m *StateDB) TxHash() common.Hash                                         { return common.Hash{} }
+func (m *StateDB) Snapshot() int                                               { return 0 }
+func (m *StateDB) RevertToSnapshot(int)                                        {}
 
 var _ contract.StateDB = (*StateDB)(nil)
 
